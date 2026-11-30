@@ -201,6 +201,9 @@ a{color:inherit}
 .cd-row>div{min-width:68px;padding:12px 10px 10px;text-align:center;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
 .cd-row b{display:block;font-size:1.9rem;line-height:1;font-weight:900;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 .cd-row span{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cd-wrap{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+.cd-btn{align-self:stretch;display:inline-flex;align-items:center;justify-content:center;padding:0 1.6rem}
+@media(max-width:560px){.cd-wrap{flex-direction:column}.cd-btn{width:100%;padding:.9rem 1rem}}
 .cd.urgent .cd-lab{color:#ffd28a}
 .cd.urgent .cd-row>div{background:rgba(232,175,92,.16);border-color:rgba(232,175,92,.6);animation:glow 2s ease-in-out infinite}
 .cd.urgent .cd-row b{color:#ffd28a}
@@ -454,7 +457,7 @@ footer .logo{height:46px}
       <p class="intro">Sunstone 20 Under 20 is a statewide recognition for 20 exceptional young achievers under 20 in Rajasthan, across entrepreneurship, technology and AI, creativity, emerging talent and social impact. Nominations are free to enter.</p>
       <div class="cd" id="cd" role="timer" aria-label="Time left to submit a nomination">
         <p class="cd-lab" id="cdLab">Nominations close in</p>
-        <div class="cd-row"><div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Mins</span></div><div><b id="cdS">00</b><span>Secs</span></div></div>
+        <div class="cd-wrap"><div class="cd-row"><div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Mins</span></div><div><b id="cdS">00</b><span>Secs</span></div></div><a class="btn btn-gold cd-btn" href="nominate.html#form-top">Nominate now</a></div>
       </div>
       <div class="ctas" id="heroCtas">
         <a class="btn btn-gold" id="heroBtn" href="nominate.html#form-top">Submit before 1 Dec</a>
