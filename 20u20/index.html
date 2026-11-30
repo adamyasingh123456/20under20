@@ -144,7 +144,7 @@
 <style>
 :root{--bg:#070d20;--ink:#f1f5ff;--soft:#dbe4f7;--mute:#b6c2dc;--gold:#c88c32;--gold2:#e8af5c;--line:rgba(255,255,255,.16);--wrap:1160px;--r:26px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+html{--bar:34px;scroll-behavior:smooth;scroll-padding-top:calc(100px + var(--bar));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 h1,h2,h3,p,dl,dd,ol,ul,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -187,8 +187,30 @@ a{color:inherit}
 .btn-glass:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
 .btn-sm{padding:.62rem 1.25rem;font-size:.92rem}
 
+
+/* ---- deadline urgency ---- */
+.dlbar{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:70;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:linear-gradient(90deg,#c58a2b,#f0b865 50%,#c58a2b);color:#1a1204;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;overflow:hidden}
+.dlbar .go{text-decoration:underline;text-underline-offset:3px}
+.dlbar .pulse{width:8px;height:8px;border-radius:50%;background:#7a1010;flex:none}
+.dlbar.urgent .pulse{animation:blink 1.1s ease-in-out infinite}
+.dlbar.gone{display:none}
+@keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+.cd{margin-top:26px}
+.cd-lab{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.cd-row{display:flex;gap:10px}
+.cd-row>div{min-width:68px;padding:12px 10px 10px;text-align:center;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.cd-row b{display:block;font-size:1.9rem;line-height:1;font-weight:900;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.cd-row span{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cd.urgent .cd-lab{color:#ffd28a}
+.cd.urgent .cd-row>div{background:rgba(232,175,92,.16);border-color:rgba(232,175,92,.6);animation:glow 2s ease-in-out infinite}
+.cd.urgent .cd-row b{color:#ffd28a}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(232,175,92,.16)}}
+.cd.done{display:none}
+@media(max-width:430px){.cd-row{gap:8px}.cd-row>div{flex:1;min-width:0}.cd-row b{font-size:1.6rem}.dlbar{font-size:.8rem;gap:8px}.dlbar .go b{display:none}}
+@media(prefers-reduced-motion:reduce){.dlbar .pulse,.cd-row>div{animation:none!important}}
+
 /* ---- floating glass nav ---- */
-nav.top{position:fixed;z-index:60;top:12px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),var(--wrap))}
+nav.top{position:fixed;z-index:60;top:calc(12px + var(--bar));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),var(--wrap))}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px 8px 20px;border-radius:999px}
 .logo{height:46px;width:auto;filter:brightness(0) invert(1);display:block}
 .links{display:none;gap:24px;font-size:.9rem;font-weight:700}
@@ -211,7 +233,7 @@ nav.top{position:fixed;z-index:60;top:12px;left:50%;transform:translateX(-50%);w
 @media(max-width:899px){.dock{display:flex}body{padding-bottom:84px}}
 
 /* ---- hero ---- */
-.hero{position:relative;min-height:calc(100svh - 52px);display:flex;align-items:center;padding:104px 0 40px}
+.hero{position:relative;min-height:calc(100svh - 52px);display:flex;align-items:center;padding:calc(104px + var(--bar)) 0 40px}
 .hero-grid{display:grid;gap:36px;align-items:center;width:100%}
 .lockup{display:flex;flex-direction:column;align-items:flex-start;color:#fff}
 .kicker{display:block;position:relative;margin-bottom:1rem}
@@ -387,7 +409,7 @@ footer .logo{height:46px}
   .tl-card::after{display:none}
   .pull{margin-top:56px}
 }
-@media(max-width:899px){.hero{padding:96px 0 28px}.tagline{margin-top:20px}.ctas{margin-top:20px}}
+@media(max-width:899px){.hero{padding:calc(96px + var(--bar)) 0 28px}.tagline{margin-top:20px}.ctas{margin-top:20px}}
 
 /* gentle reveal; content stays visible without JavaScript */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -404,6 +426,8 @@ footer .logo{height:46px}
 <body>
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <a class="skip" href="#main">Skip to content</a>
+
+<a class="dlbar" id="dlbar" href="nominate.html#form-top"><span class="pulse" aria-hidden="true"></span><span id="dlbarTxt">Nominations close 1 Dec</span><span class="go">Nominate <b>now</b> &rarr;</span></a>
 
 <nav class="top" data-purpose="main-navbar">
   <div class="nav-in glass">
@@ -428,11 +452,15 @@ footer .logo{height:46px}
       </h1>
       <h2 class="tagline">You Don&rsquo;t Have To Wait To Be <span>&ldquo;The Next Big Thing.&rdquo;</span></h2>
       <p class="intro">Sunstone 20 Under 20 is a statewide recognition for 20 exceptional young achievers under 20 in Rajasthan, across entrepreneurship, technology and AI, creativity, emerging talent and social impact. Nominations are free to enter.</p>
+      <div class="cd" id="cd" role="timer" aria-label="Time left to submit a nomination">
+        <p class="cd-lab" id="cdLab">Nominations close in</p>
+        <div class="cd-row"><div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Mins</span></div><div><b id="cdS">00</b><span>Secs</span></div></div>
+      </div>
       <div class="ctas" id="heroCtas">
-        <a class="btn btn-gold" href="nominate.html#form-top">Submit Nomination</a>
+        <a class="btn btn-gold" id="heroBtn" href="nominate.html#form-top">Submit before 1 Dec</a>
         <a class="btn btn-glass" href="#categories">View categories</a>
       </div>
-      <p class="fine">No application fee &nbsp;&middot;&nbsp; Nominations close <strong>1 December 2026</strong></p>
+      <p class="fine">Takes about 5 minutes &nbsp;&middot;&nbsp; No application fee &nbsp;&middot;&nbsp; Closes <strong>1 December 2026</strong>, 11:59 PM IST</p>
     </div>
     <aside class="tiles" aria-label="The programme at a glance">
       <div class="tile glass"><b>20</b><span>Honourees</span></div>
@@ -560,7 +588,7 @@ footer .logo{height:46px}
     <div class="cta-panel glass reveal">
       <h2>Think you belong on the list?</h2>
       <p>Put your name forward. Or nominate someone whose work deserves to be recognised statewide.</p>
-      <div class="ctas"><a class="btn btn-gold" href="nominate.html#form-top">Nominate Now</a><a class="btn btn-glass" href="nominate.html#form-top">Nominate Someone Else</a></div>
+      <div class="ctas"><a class="btn btn-gold" href="nominate.html#form-top">Submit before 1 Dec</a><a class="btn btn-glass" href="nominate.html#form-top">Nominate Someone Else</a></div>
       <small>No application fee &nbsp;&middot;&nbsp; Portal closes 1 Dec 2026</small>
     </div>
   </div>
@@ -604,13 +632,43 @@ footer .logo{height:46px}
     tp.setAttribute('aria-label', p ? 'Play the scrolling banner' : 'Pause the scrolling banner');
   });
 
-  // closing-date chip in the hero
-  var chip = document.getElementById('deadChip');
-  if (chip) {
-    var n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()), end = new Date(2026, 11, 1);
-    var d = Math.round((end - today) / 864e5);
-    chip.textContent = d < 0 ? 'Nominations closed' : d === 0 ? 'Closes today' : d === 1 ? 'Closes tomorrow' : 'Closes in ' + d + ' days';
-  }
+  // deadline countdown + time-aware wording (cutoff: 1 Dec 2026, 11:59:59 PM IST)
+  (function () {
+    var END = Date.UTC(2026, 11, 1, 18, 29, 59);
+    var $ = function (id) { return document.getElementById(id); };
+    var chip = $('deadChip'), bar = $('dlbar'), barTxt = $('dlbarTxt'), cd = $('cd'), btn = $('heroBtn');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    function phrase(rem) {
+      var h = rem / 36e5;
+      if (h >= 48) return 'Closes in ' + Math.ceil(h / 24) + ' days';
+      if (h >= 24) return 'Closes tomorrow';
+      if (h >= 1) return 'Last day \u00b7 closes in ' + Math.floor(h) + (Math.floor(h) === 1 ? ' hour' : ' hours');
+      var m = Math.max(1, Math.ceil(rem / 6e4));
+      return 'Closing soon \u00b7 ' + m + (m === 1 ? ' minute' : ' minutes') + ' left';
+    }
+    function tick() {
+      var rem = END - Date.now();
+      if (rem <= 0) {
+        if (chip) chip.textContent = 'Nominations closed';
+        bar.classList.add('gone'); document.documentElement.style.setProperty('--bar', '0px');
+        cd.classList.add('done');
+        if (btn) btn.textContent = 'Nominations closed';
+        return false;
+      }
+      var urgent = rem < 864e5, t = Math.floor(rem / 1e3);
+      $('cdD').textContent = pad(Math.floor(t / 86400));
+      $('cdH').textContent = pad(Math.floor(t % 86400 / 3600));
+      $('cdM').textContent = pad(Math.floor(t % 3600 / 60));
+      $('cdS').textContent = pad(t % 60);
+      $('cdLab').textContent = urgent ? 'Last day \u00b7 nominations close in' : 'Nominations close in';
+      cd.classList.toggle('urgent', urgent); bar.classList.toggle('urgent', urgent);
+      var p = phrase(rem);
+      if (chip) chip.textContent = p;
+      barTxt.textContent = p;
+      return true;
+    }
+    if (tick()) { var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000); }
+  })();
 
   // mobile dock: show it once the hero buttons have scrolled out of view
   var dock = document.getElementById('dock'), hc = document.getElementById('heroCtas');
