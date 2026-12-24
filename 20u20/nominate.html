@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en-IN">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CT6H73C54C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CT6H73C54C');
+</script>
+
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Submit a Nomination | Sunstone 20 Under 20 Rajasthan 2026</title>
@@ -441,6 +450,7 @@ form.addEventListener('submit', async e => {
     form.classList.add('hidden');
     $('#refId').textContent = ref;
     $('#success').classList.remove('hidden');
+    gtag('event', 'generate_lead', { nomination_type: form.nomination_type.value, category: form.category.value });
     $('#progress').style.width = '100%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
