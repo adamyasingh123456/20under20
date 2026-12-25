@@ -67,6 +67,16 @@ tailwind.config = {
   @media (hover:hover){ .opt:hover > div { border-color:#c88c32; } #submitBtn:not(:disabled):hover { background-color:#c88c32; transform:translateY(-2px); box-shadow:0 10px 20px -8px rgba(21,36,73,.45); } #submitBtn { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; } }
   @media (max-width:640px){ .card { padding:1.25rem !important; border-radius:1.25rem !important; } }
 </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '2400489590709730');
+fbq('init', '2400489590709730');
+fbq('track', 'PageView');
+</script>
 </head>
 <body class="antialiased selection:bg-brand-gold selection:text-white pb-6">
 
@@ -451,6 +461,7 @@ form.addEventListener('submit', async e => {
     $('#refId').textContent = ref;
     $('#success').classList.remove('hidden');
     gtag('event', 'generate_lead', { nomination_type: form.nomination_type.value, category: form.category.value });
+    if (window.fbq) fbq('track', 'Lead', {}, { eventID: ref });
     $('#progress').style.width = '100%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
