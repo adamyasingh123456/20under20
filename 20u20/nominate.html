@@ -96,6 +96,25 @@ fbq('track', 'PageView');
 </nav>
 
 <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
+<script data-purpose="nominations-switch">
+  // Set to true to reopen nominations: the form shows again.
+  var NOMINATIONS_OPEN = false;
+  if (!NOMINATIONS_OPEN) {
+    document.documentElement.classList.add('nom-closed');
+    var strong = document.querySelector('header strong'); if (strong) strong.textContent = 'Nominations closed';
+  }
+</script>
+<style>
+  #closedCard { display:none; }
+  html.nom-closed #closedCard { display:block; }
+  html.nom-closed #form-top, html.nom-closed #nomForm, html.nom-closed #success { display:none !important; }
+</style>
+<div id="closedCard" class="bg-white rounded-3xl border border-amber-200 shadow-lg p-8 sm:p-12 text-center" role="status">
+  <div class="w-14 h-14 mx-auto rounded-full bg-brand-gold text-white flex items-center justify-center text-2xl font-extrabold mb-4">!</div>
+  <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">Nominations Closed</h1>
+  <p class="mt-3 text-slate-600 text-sm sm:text-base">Nominations for Sunstone 20 Under 20 &ndash; Rajasthan Edition 2026 are now closed. Thank you to everyone who nominated.</p>
+  <div class="mt-6"><a href="index.html" class="inline-block px-6 py-3.5 rounded-full bg-brand-navy text-white font-bold text-sm">Back to main page</a></div>
+</div>
   <div id="form-top" class="mb-6 sm:mb-8" style="scroll-margin-top:5rem">
     <span class="block text-[11px] font-bold uppercase tracking-widest text-brand-gold border-l-2 border-brand-gold pl-2 mb-3">Rajasthan Edition 2026</span>
     <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">Submit a Nomination</h1>
@@ -436,6 +455,7 @@ function validate() {
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
+  if (!NOMINATIONS_OPEN) return;            // nominations are closed
   if (form.website.value) return;           // honeypot tripped
   if (!validate()) return;
   if (SCRIPT_URL.startsWith('PASTE_')) { showMsg('Setup incomplete: add the Apps Script Web App URL in nominate.html.', false); return; }
